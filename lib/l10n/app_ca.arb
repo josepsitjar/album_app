@@ -50,5 +50,9 @@
   "uploadProgressLabel": "Pujant {current} de {total}...",
   "uploadSuccessMessage": "{count, plural, =1{1 imatge pujada correctament.} other{{count} imatges pujades correctament.}}",
   "uploadQuotaExceededError": "Has superat l'espai d'emmagatzematge contractat.",
-  "uploadGenericError": "No s'han pogut pujar totes les imatges."
+  "uploadGenericError": "No s'han pogut pujar totes les imatges.",
+  "searchAlbumsHint": "Cerca àlbums per títol o descripció...",
+  "clearSearchTooltip": "Esborra la cerca",
+  "noMatchingAlbums": "Cap àlbum coincideix amb «{query}».",
+  "clearSearchButton": "Mostra tots els àlbums"
 }

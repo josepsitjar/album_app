@@ -183,4 +183,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get uploadGenericError => 'No se han podido subir todas las imágenes.';
+
+  @override
+  String get searchAlbumsHint => 'Buscar álbumes por título o descripción...';
+
+  @override
+  String get clearSearchTooltip => 'Borrar búsqueda';
+
+  @override
+  String noMatchingAlbums(String query) {
+    return 'Ningún álbum coincide con «$query».';
+  }
+
+  @override
+  String get clearSearchButton => 'Mostrar todos los álbumes';
 }

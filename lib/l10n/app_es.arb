@@ -50,5 +50,9 @@
   "uploadProgressLabel": "Subiendo {current} de {total}...",
   "uploadSuccessMessage": "{count, plural, =1{1 imagen subida correctamente.} other{{count} imágenes subidas correctamente.}}",
   "uploadQuotaExceededError": "Has superado el espacio de almacenamiento contratado.",
-  "uploadGenericError": "No se han podido subir todas las imágenes."
+  "uploadGenericError": "No se han podido subir todas las imágenes.",
+  "searchAlbumsHint": "Buscar álbumes por título o descripción...",
+  "clearSearchTooltip": "Borrar búsqueda",
+  "noMatchingAlbums": "Ningún álbum coincide con «{query}».",
+  "clearSearchButton": "Mostrar todos los álbumes"
 }

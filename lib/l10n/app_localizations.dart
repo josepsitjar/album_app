@@ -405,6 +405,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not upload all images.'**
   String get uploadGenericError;
+
+  /// No description provided for @searchAlbumsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search albums by title or description...'**
+  String get searchAlbumsHint;
+
+  /// No description provided for @clearSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearchTooltip;
+
+  /// No description provided for @noMatchingAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'No albums match \"{query}\".'**
+  String noMatchingAlbums(String query);
+
+  /// No description provided for @clearSearchButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all albums'**
+  String get clearSearchButton;
 }
 
 class _AppLocalizationsDelegate

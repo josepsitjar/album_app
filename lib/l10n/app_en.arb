@@ -74,5 +74,16 @@
     }
   },
   "uploadQuotaExceededError": "Storage limit exceeded for your account.",
-  "uploadGenericError": "Could not upload all images."
+  "uploadGenericError": "Could not upload all images.",
+  "searchAlbumsHint": "Search albums by title or description...",
+  "clearSearchTooltip": "Clear search",
+  "noMatchingAlbums": "No albums match \"{query}\".",
+  "@noMatchingAlbums": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearchButton": "Show all albums"
 }

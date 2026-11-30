@@ -18,12 +18,71 @@ class HomeViewModel extends ChangeNotifier {
     _albumRepository.addListener(_onAlbumsUpdated);
   }
 
+  static const Map<String, String> _diacriticMap = <String, String>{
+    'à': 'a',
+    'á': 'a',
+    'â': 'a',
+    'ã': 'a',
+    'ä': 'a',
+    'å': 'a',
+    'è': 'e',
+    'é': 'e',
+    'ê': 'e',
+    'ë': 'e',
+    'ì': 'i',
+    'í': 'i',
+    'î': 'i',
+    'ï': 'i',
+    'ò': 'o',
+    'ó': 'o',
+    'ô': 'o',
+    'õ': 'o',
+    'ö': 'o',
+    'ù': 'u',
+    'ú': 'u',
+    'û': 'u',
+    'ü': 'u',
+    'ç': 'c',
+    'ñ': 'n',
+  };
+
   final AuthRepository _authRepository;
   final AlbumRepository _albumRepository;
   final PhotoRepository? _photoRepository;
 
   List<Album> _albums = const <Album>[];
   List<Album> get albums => _albums;
+
+  String _searchQuery = '';
+  String get searchQuery => _searchQuery;
+
+  bool get isSearching => _searchQuery.trim().isNotEmpty;
+
+  /// Albums matching all whitespace-separated words in [searchQuery] across
+  /// title and description, ignoring case and common diacritics.
+  List<Album> get filteredAlbums {
+    final trimmed = _searchQuery.trim();
+    if (trimmed.isEmpty) {
+      return _albums;
+    }
+
+    final tokens = _normalizeForSearch(trimmed)
+        .split(RegExp(r'\s+'))
+        .where((token) => token.isNotEmpty)
+        .toList(growable: false);
+    if (tokens.isEmpty) {
+      return _albums;
+    }
+
+    return List<Album>.unmodifiable(
+      _albums.where((album) {
+        final searchableText = _normalizeForSearch(
+          '${album.title} ${album.description ?? ''}',
+        );
+        return tokens.every(searchableText.contains);
+      }),
+    );
+  }
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -35,6 +94,16 @@ class HomeViewModel extends ChangeNotifier {
   AppException? get error => _error;
 
   String get userDisplayName => _authRepository.currentUser?.displayName ?? '';
+
+  void setSearchQuery(String query) {
+    if (_searchQuery == query) {
+      return;
+    }
+    _searchQuery = query;
+    notifyListeners();
+  }
+
+  void clearSearch() => setSearchQuery('');
 
   Future<void> loadAlbums({bool refresh = false}) async {
     if (!_authRepository.isAuthenticated) {
@@ -113,6 +182,7 @@ class HomeViewModel extends ChangeNotifier {
     _albumRepository.clear();
     _photoRepository?.clear();
     _albums = const <Album>[];
+    _searchQuery = '';
     await _authRepository.logout();
   }
 
@@ -129,8 +199,21 @@ class HomeViewModel extends ChangeNotifier {
       _albumRepository.clear();
       _photoRepository?.clear();
       _albums = const <Album>[];
+      _searchQuery = '';
     }
     notifyListeners();
+  }
+
+  static String _normalizeForSearch(String value) {
+    final buffer = StringBuffer();
+    for (final rune in value.toLowerCase().runes) {
+      final char = String.fromCharCode(rune);
+      if (char == '·') {
+        continue;
+      }
+      buffer.write(_diacriticMap[char] ?? char);
+    }
+    return buffer.toString();
   }
 
   @override

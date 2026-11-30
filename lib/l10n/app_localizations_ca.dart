@@ -183,4 +183,18 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get uploadGenericError => 'No s\'han pogut pujar totes les imatges.';
+
+  @override
+  String get searchAlbumsHint => 'Cerca àlbums per títol o descripció...';
+
+  @override
+  String get clearSearchTooltip => 'Esborra la cerca';
+
+  @override
+  String noMatchingAlbums(String query) {
+    return 'Cap àlbum coincideix amb «$query».';
+  }
+
+  @override
+  String get clearSearchButton => 'Mostra tots els àlbums';
 }

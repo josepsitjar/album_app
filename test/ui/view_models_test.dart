@@ -141,6 +141,53 @@ void main() {
       verify(() => albumRepository.clear()).called(1);
       verify(() => authRepository.logout()).called(1);
     });
+
+    test('filters albums live by title and description ignoring case and accents',
+        () async {
+      const a1 = Album(
+        id: 1,
+        title: 'Vacances 2023',
+        description: 'Ruta pels Pirineus',
+        userId: 4,
+      );
+      const a2 = Album(
+        id: 2,
+        title: 'Tió de Nadal',
+        description: 'Festa familiar',
+        userId: 4,
+      );
+      const a3 = Album(
+        id: 3,
+        title: 'Guarderia Acuarel·la',
+        description: 'Fotos de P4',
+        userId: 4,
+      );
+      when(() => albumRepository.getAlbums(userId: 4, forceRefresh: false))
+          .thenAnswer((_) async => <Album>[a1, a2, a3]);
+
+      await viewModel.loadAlbums();
+      expect(viewModel.filteredAlbums, <Album>[a1, a2, a3]);
+      expect(viewModel.isSearching, isFalse);
+
+      viewModel.setSearchQuery('tio');
+      expect(viewModel.isSearching, isTrue);
+      expect(viewModel.filteredAlbums, <Album>[a2]);
+
+      viewModel.setSearchQuery('pirineus vacances');
+      expect(viewModel.filteredAlbums, <Album>[a1]);
+
+      viewModel.setSearchQuery('acuarella p4');
+      expect(viewModel.filteredAlbums, <Album>[a3]);
+
+      viewModel.clearSearch();
+      expect(viewModel.isSearching, isFalse);
+      expect(viewModel.filteredAlbums, <Album>[a1, a2, a3]);
+
+      viewModel.setSearchQuery('nadal');
+      await viewModel.logout();
+      expect(viewModel.searchQuery, isEmpty);
+      expect(viewModel.filteredAlbums, isEmpty);
+    });
   });
 
   group('AlbumDetailViewModel', () {
